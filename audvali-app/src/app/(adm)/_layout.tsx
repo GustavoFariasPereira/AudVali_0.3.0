@@ -23,9 +23,9 @@ export default function AppLayout(){
             }}
         >
             <Stack.Screen
-                name="menuAuditorias"
+                name="dashboard"
                 options={{
-                title: "        Menu Auditorias",
+                title: "        Painel Administrativo",
                 headerLeft: () => (
                     <TouchableOpacity
                     onPress={() => router.back()}

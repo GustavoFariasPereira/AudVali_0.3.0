@@ -1,40 +1,63 @@
-import { useState } from "react";
-import { IDashboard } from "./dashboard.model";
-import { obterDashboard } from "./dashboard.service";
+import { useDashboardStore } from "@/stores/useDashboardStore";
 
 export function useDashboard() {
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [success, setSuccess] = useState(false);
+    const dashboard = useDashboardStore(
+        (state) => state.dashboard
+    );
 
-    const handleDashboard = async (
-        inicio?: Date,
-        fim?: Date
-    ): Promise<IDashboard | null> => {
-        if ((inicio && !fim) || (!inicio && fim)) {
-            const mensagem = "Para filtrar por período, preencha tanto a data de início quanto a de fim.";
-            setError(mensagem);
-            return null;
-        }
-        setLoading(true);
-        setError(null);
-        setSuccess(false);
-        try{
-            const response = await obterDashboard(inicio, fim);
-            setSuccess(true);
-            return response;
-        } catch (error: unknown){
-            const mensagemErro = error instanceof Error ? error.message : "Verifique os campos preenchidos e tente novamente.";
-            setError(mensagemErro);
-            return null;
-        } finally {
-            setLoading(false);
-        }
-    };
+    const carregandoDashboard = useDashboardStore(
+        (state) => state.carregandoDashboard
+    );
+
+    const erroDashboard = useDashboardStore(
+        (state) => state.erroDashboard
+    );
+
+    const logs = useDashboardStore(
+        (state) => state.logs
+    );
+
+    const filtros = useDashboardStore(
+        (state) => state.filtros
+    );
+
+    const carregandoLogs = useDashboardStore(
+        (state) => state.carregandoLogs
+    );
+
+    const erroLogs = useDashboardStore(
+        (state) => state.erroLogs
+    );
+
+    const buscarIndicadores = useDashboardStore(
+        (state) => state.buscarIndicadores
+    );
+
+    const buscarLogs = useDashboardStore(
+        (state) => state.buscarLogs
+    );
+
+    const atualizarFiltros = useDashboardStore(
+        (state) => state.atualizarFiltros
+    );
+
+    const mudarPagina = useDashboardStore(
+        (state) => state.mudarPagina
+    );
+
     return {
-        handleDashboard,
-        loading,
-        error,
-        success,
-    }; 
+        dashboard,
+        carregandoDashboard,
+        erroDashboard,
+
+        logs,
+        filtros,
+        carregandoLogs,
+        erroLogs,
+
+        buscarIndicadores,
+        buscarLogs,
+        atualizarFiltros,
+        mudarPagina,
+    };
 }

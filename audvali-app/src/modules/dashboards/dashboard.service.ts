@@ -1,10 +1,11 @@
 import { api } from "@/api";
 import { IDashboard } from "./dashboard.model";
+import { dataInicioISO, dataFimISO } from "@/utils/dataISO";
 
 export async function obterDashboard(inicio?: Date, fim?: Date): Promise<IDashboard>{
     try {
-        const { data } = await api.get<IDashboard>("/dashboards/painel", {
-            params: { inicio, fim }
+        const { data } = await api.get<IDashboard>("/api/dashboards/painel", {
+            params: { inicio: dataInicioISO(inicio), fim: dataFimISO(fim) }
         });
         return data;
     } catch (error: any) {

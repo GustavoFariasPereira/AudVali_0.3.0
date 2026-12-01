@@ -14,8 +14,9 @@ export const RECURSOS_LOG = ["colaborador", "auditoria"] as const;
 
 export type RecursoLog = (typeof RECURSOS_LOG)[number];
 
-export interface ILogAtividade extends Document {
-    colaboradorId: string;
+export interface ILogAtividade {
+    _id: string;
+    colaboradorId: IColaboradorLog | string | null;
     sessaoId?: string;
     acao: AcaoLog;
     recurso?: RecursoLog;
@@ -23,7 +24,7 @@ export interface ILogAtividade extends Document {
     detalhes?: Record<string, unknown>;
     ip?: string;
     sucesso: boolean;
-    criadoEm: Date;
+    criadoEm: string;
 }
 
 export interface IFiltroLogs {
@@ -34,6 +35,12 @@ export interface IFiltroLogs {
     fim?: Date;
     pagina: number;
     limite: number;
+}
+
+export interface IColaboradorLog {
+    _id: string;
+    nome: string;
+    email: string;
 }
 
 export interface ILogResponse {

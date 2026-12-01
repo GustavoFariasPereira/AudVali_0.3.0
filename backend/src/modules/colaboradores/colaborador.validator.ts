@@ -1,5 +1,5 @@
 export function validarColaborador(
-    email: string,
+    email?: string,
     senha?: string,
     nome?: string
 ) {
@@ -10,14 +10,16 @@ export function validarColaborador(
         }
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email.trim())) {
-        console.error("E-mail inválido");
-        throw new Error("E-mail inválido");
+    if(email !== undefined){
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailRegex.test(email.trim())) {
+            console.error("E-mail inválido");
+            throw new Error("E-mail inválido");
+        }
     }
-
-    const regexSenha = /^[a-zA-Z0-9]{8}$/;
+   
     if (senha !== undefined) {
+        const regexSenha = /^[a-zA-Z0-9]{8}$/;
         if (!senha || senha.length < 8 || !regexSenha.test(senha)) {
             console.error("A senha deve possuir pelo menos 8 caracteres e conter apenas letras e números");
             throw new Error("A senha deve possuir pelo menos 8 caracteres e conter apenas letras e números");

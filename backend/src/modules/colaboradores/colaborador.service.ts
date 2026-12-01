@@ -151,3 +151,41 @@ export async function perfilColaborador(
 
     return colaborador;
 }
+
+export async function atualizarColaborador(
+    _id: string,
+    nome?: string,
+    email?: string,
+    senha?: string
+) {
+    if (!nome && !email && !senha) {
+        throw new Error("Nenhum campo para atualizar.");
+    }
+
+    validarColaborador(email, senha, nome);
+
+    const dadosAtualizacao: any = {};
+    if (nome) dadosAtualizacao.nome = nome;
+    if (email) dadosAtualizacao.email = email;
+    
+    if (senha) {
+        const saltRounds = 10;
+        dadosAtualizacao.senha = await bcrypt.hash(senha, saltRounds);
+        dadosAtualizacao.senhaAtualizadaEm = new Date();
+    }
+    const colaboradorAtualizado = await Colaborador.findByIdAndUpdate(
+        _id,
+        dadosAtualizacao, 
+        { new: true, runValidators: true }
+    );
+
+    if (!colaboradorAtualizado) {
+        throw new Error("Colaborador não encontrado.");
+    }
+
+    if (dadosAtualizacao.senha) {
+        await Sessao.deleteMany({ colaboradorId: _id });
+    }
+
+    return true;
+}

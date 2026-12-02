@@ -18,9 +18,9 @@ export default function LoginColaboradorScreen(){
     const onLoginPress = async () =>{
        setLoginResponse(await handleLogin(usuario, senha, modoAdmin));
        if(modoAdmin && loginResponse?.senhaExpirou){
-         router.replace("/alterarSenhaAdministrador");
+         router.replace("/alterarSenha");
        } else if(modoAdmin){
-         router.replace("/dashboard");
+         router.replace("/colaboradores");
        } else{
          router.replace("/");
        }

@@ -53,6 +53,68 @@ export default function AppLayout(){
                 ),
                 }}
             />
+            <Stack.Screen
+                name="alterarSenha"
+                options={{
+                title: "        Alterar Senha",
+                headerLeft: () => (
+                    <TouchableOpacity
+                    onPress={() => router.back()}
+                    style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        marginLeft: 5,
+                    }}
+                    >
+                    <Ionicons
+                        name="arrow-back"
+                        size={24}
+                        color={Colors.brand.lightest}
+                    />
+                    <Text
+                        style={{
+                        color: Colors.brand.lightest,
+                        marginLeft: 5,
+                        fontSize: 16,
+                        }}
+                    >
+                        Voltar
+                    </Text>
+                    </TouchableOpacity>
+                ),
+                }}
+            />
+            <Stack.Screen
+                name="colaboradores"
+                options={{
+                title: "        Painel Colaboradores",
+                headerLeft: () => (
+                    <TouchableOpacity
+                    onPress={() => router.back()}
+                    style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        marginLeft: 5,
+                    }}
+                    >
+                    <Ionicons
+                        name="arrow-back"
+                        size={24}
+                        color={Colors.brand.lightest}
+                    />
+                    <Text
+                        style={{
+                        color: Colors.brand.lightest,
+                        marginLeft: 5,
+                        fontSize: 16,
+                        }}
+                    >
+                        Voltar
+                    </Text>
+                    </TouchableOpacity>
+                ),
+                }}
+            />
         </Stack>
     )
 }

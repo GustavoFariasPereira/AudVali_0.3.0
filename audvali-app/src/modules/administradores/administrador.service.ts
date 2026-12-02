@@ -51,3 +51,35 @@ export async function perfilADM(): Promise<IUserADM> {
         throw new Error("Erro desconhecido ao buscar perfil do administrador" + error);
     }
 }
+
+export async function atualizarColaboradorADM(
+    _id: string, 
+    nome?: string,
+    email?: string,
+    senha?: string
+): Promise<IADMResponse> {
+    try {
+        const { data } = await api.put<IADMResponse>(`/api/administradores/atualizarColaborador/${_id}`, { nome, email, senha });
+        return data;
+    } catch (error) {
+        if (error instanceof AxiosError) {
+            throw new Error(error.response?.data.mensagem || "Erro ao atualizar colaborador.");
+        }
+        throw new Error("Erro desconhecido ao atualizar colaborador" + error);
+    }
+}
+
+export async function buscarColaboradoresADM(
+    nome?: string,
+    email?: string
+) {
+    try {
+        const { data } = await api.post("/api/administradores/buscarColaboradores", { nome, email });
+        return data;
+    } catch (error) {
+        if (error instanceof AxiosError) {
+            throw new Error(error.response?.data.mensagem || "Erro ao buscar colaborador(es).");
+        }
+        throw new Error("Erro desconhecido ao buscar colaborador(es)" + error);
+    }   
+}

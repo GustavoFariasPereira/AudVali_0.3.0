@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { confirmarSenha, validarAdministrador } from "./administrador.validator";
-import { alterarSenhaADM, criarADM } from "./administrador.service";
+import { alterarSenhaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM } from "./administrador.service";
 import { Alert } from "react-native";
 import { useAuthStore } from "@/stores/useAuthStore";
 
@@ -112,3 +112,75 @@ export function useAlterarSenhaADM() {
         success,
     };
 }
+
+export function useAtualizarColaboradorADM() {
+    const [Loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState(false);
+
+    const handleAtualizarColaboradorADM = async (
+        _id: string,
+        nome?: string,
+        email?: string,
+        senha?: string
+    ): Promise<String | null> => {
+        setLoading(true);
+        setError(null);
+        setSuccess(false);
+        try{
+            const mensagem = await atualizarColaboradorADM(_id, nome, email, senha);
+            setSuccess(true);
+            return mensagem.mensagem;
+        } catch (error: unknown){
+            const mensagemErro = error instanceof Error ? error.message : "Verifique os campos preenchidos e tente novamente.";
+            setError(mensagemErro);
+            Alert.alert("Erro", mensagemErro);
+            return null;
+        } finally{
+            setLoading(false);
+        }
+    };
+    return {
+        handleAtualizarColaboradorADM,
+        Loading,
+        error,
+        success,
+    };
+}
+
+export function useBuscarColaboradoresADM() {
+    const [Loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState(false);
+    const [colaboradores, setColaboradores] = useState<any[] | null>(null);
+
+    const handleBuscarColaboradoresADM = async (
+        nome?: string,
+        email?: string
+    ): Promise<any[] | null> => {
+        setLoading(true);
+        setError(null);
+        setSuccess(false);
+        try {
+            const colaboradores = await buscarColaboradoresADM(nome, email);
+            setColaboradores(colaboradores);
+            setSuccess(true);
+            return colaboradores;
+        } catch (error: unknown) {
+        const mensagemErro = error instanceof Error ? error.message : "Verifique o(s) campo(s) preenchido(s) e tente novamente.";
+            setError(mensagemErro);
+            Alert.alert("Erro", mensagemErro);
+            return [];
+        } finally {
+            setLoading(false);
+        }
+    };
+    return {
+        handleBuscarColaboradoresADM,
+        Loading,
+        error,
+        success,
+        colaboradores,
+    };
+}
+

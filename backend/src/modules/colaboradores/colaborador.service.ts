@@ -4,6 +4,7 @@ import { criarVerificacao } from "../emails/email.service";
 import { validarColaborador } from "./colaborador.validator";
 import { gerarToken } from "../../utils/jwt";
 import { Sessao } from "../sessoes/sessao.model";
+import mongoose from "mongoose";
 
 export async function criarColaborador(
     nome: string,
@@ -212,4 +213,20 @@ export async function buscarColaboradores(nome?: string, email?: string) {
     const colaboradores = await Colaborador.find(filtro).select("nome email tentativas bloqueado emailVerificado");
     
     return colaboradores;
+}
+
+export async function deletarColaborador(_id: string){
+    if (!_id || !mongoose.Types.ObjectId.isValid(_id)) {
+        console.error("ID do colaborador inválido ou não fornecido.");
+        throw new Error("ID do colaborador inválido ou não fornecido.");
+    }
+
+    const colaboradorDeletado = await Colaborador.findByIdAndDelete(_id);
+    
+    if (!colaboradorDeletado) {
+        console.error("Colaborador não encontrado.");
+        throw new Error("Colaborador não encontrado.");
+    }
+    
+    return colaboradorDeletado;
 }

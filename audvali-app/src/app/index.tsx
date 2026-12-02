@@ -9,6 +9,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 
 export default function Index() {
   const router = useRouter();
+  const tipoUsuario = useAuthStore((s) => s.tipo);
   const maxColecoes = useDadosStore((state) => state.dados.length);
   const isDisabled = maxColecoes >= 8;
 
@@ -110,6 +111,28 @@ export default function Index() {
           </View>
 
           <View style={styles.buttonGap}>
+
+            {tipoUsuario === "administrador" && (
+              <TouchableOpacity
+                style={
+                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
+                }
+                activeOpacity={0.7}
+                disabled={isDisabled || !isOnline}
+                onPress={() => router.push("/(adm)/dashboard" as any)}
+              >
+                <Text
+                  style={
+                    isDisabled
+                      ? styles.buttonOutlineTextDisabled
+                      : styles.buttonOutlineText
+                  }
+                >
+                  Painel Administrativo
+                </Text>
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity
               style={styles.buttonPrimary}
               activeOpacity={0.8}
@@ -118,24 +141,47 @@ export default function Index() {
               <Text style={styles.buttonPrimaryText}>Acessar Auditorias</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={
-                isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
-              }
-              activeOpacity={0.7}
-              disabled={isDisabled || !isOnline}
-              onPress={() => router.push("/(app)/criarAuditoria" as any)}
-            >
-              <Text
+            {tipoUsuario === "colaborador" && (
+              <TouchableOpacity
                 style={
-                  isDisabled
-                    ? styles.buttonOutlineTextDisabled
-                    : styles.buttonOutlineText
+                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
                 }
+                activeOpacity={0.7}
+                disabled={isDisabled || !isOnline}
+                onPress={() => router.push("/(app)/criarAuditoria" as any)}
               >
-                Nova Auditoria
-              </Text>
-            </TouchableOpacity>
+                <Text
+                  style={
+                    isDisabled
+                      ? styles.buttonOutlineTextDisabled
+                      : styles.buttonOutlineText
+                  }
+                >
+                  Nova Auditoria
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {tipoUsuario === "administrador" && (
+              <TouchableOpacity
+                style={
+                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
+                }
+                activeOpacity={0.7}
+                disabled={isDisabled || !isOnline}
+                onPress={() => router.push("/(adm)/colaboradores" as any)}
+              >
+                <Text
+                  style={
+                    isDisabled
+                      ? styles.buttonOutlineTextDisabled
+                      : styles.buttonOutlineText
+                  }
+                >
+                  Gerenciar Colaboradores
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
 
           <View>

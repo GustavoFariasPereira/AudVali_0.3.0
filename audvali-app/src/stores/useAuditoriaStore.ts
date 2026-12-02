@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { IAuditoria } from "../modules/auditorias/auditoria.model";
 import { api } from "../api";
+import { useAuthStore } from "./useAuthStore";
 
 interface AuditoriaState {
   auditoriaSelecionada: IAuditoria | null;
@@ -41,7 +42,14 @@ export const useDadosStore = create<MeusDadosStore>((set, get) => ({
 
     set({ isLoading: true });
     try {
-      const resposta = await api.get<ApiResponse>("/api/auditorias/listar");
+      const { user, tipo } = useAuthStore.getState();
+      const resposta = tipo === "colaborador"
+          ? await api.get<ApiResponse>(
+              `/api/auditorias/listar/${user?.nome}`
+          )
+          : await api.get<ApiResponse>(
+              "/api/auditorias/listar"
+          );
       set({ dados: resposta.data.auditorias, hasLoaded: true });
     } catch (error) {
       console.error("Erro ao buscar auditorias:", error);
@@ -53,7 +61,14 @@ export const useDadosStore = create<MeusDadosStore>((set, get) => ({
   refreshDados: async () => {
     set({ isLoading: true });
     try {
-      const resposta = await api.get<ApiResponse>("/api/auditorias/listar");
+      const { user, tipo } = useAuthStore.getState();
+      const resposta = tipo === "colaborador"
+          ? await api.get<ApiResponse>(
+              `/api/auditorias/listar/${user?.nome}`
+          )
+          : await api.get<ApiResponse>(
+              "/api/auditorias/listar"
+          );
       set({ dados: resposta.data.auditorias, hasLoaded: true });
     } catch (error) {
       console.error("Erro ao atualizar auditorias:", error);

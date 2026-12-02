@@ -5,6 +5,7 @@ import { IUserADM } from "../auths/auth.model";
 
 interface IADMResponse {
     mensagem: string;
+    colaborador?: any;
 };
 
 export async function criarADM(
@@ -81,5 +82,19 @@ export async function buscarColaboradoresADM(
             throw new Error(error.response?.data.mensagem || "Erro ao buscar colaborador(es).");
         }
         throw new Error("Erro desconhecido ao buscar colaborador(es)" + error);
+    }   
+}
+
+export async function deletarColaboradorADM(
+    _id: string
+) : Promise<IADMResponse> {
+    try {
+        const { data } = await api.delete<IADMResponse>(`/api/administradores/deletarColaborador/${_id}`);
+        return data;
+    } catch (error) {
+        if (error instanceof AxiosError) {
+            throw new Error(error.response?.data.mensagem || "Erro ao deletar colaborador.");
+        }
+        throw new Error("Erro desconhecido ao deletar colaborador" + error);
     }   
 }

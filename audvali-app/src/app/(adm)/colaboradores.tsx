@@ -11,7 +11,7 @@ import {
     View,
 } from "react-native";
 
-import { useBuscarColaboradoresADM, useAtualizarColaboradorADM } from "@/modules/administradores/administrador.hook";
+import { useBuscarColaboradoresADM, useAtualizarColaboradorADM, useDeletarColaboradorADM } from "@/modules/administradores/administrador.hook";
 
 import type { IColaboradorADM } from "@/modules/administradores/administrador.model";
 
@@ -19,14 +19,19 @@ export default function ColaboradoresADM() {
     // Hooks
     const {
         handleBuscarColaboradoresADM,
-        Loading: carregandoBusca,
+        loading: carregandoBusca,
         colaboradores,
     } = useBuscarColaboradoresADM();
 
     const {
         handleAtualizarColaboradorADM,
-        Loading: carregandoAtualizacao,
+        loading: carregandoAtualizacao,
     } = useAtualizarColaboradorADM();
+
+    const {
+        handleDeletarColaboradorADM,
+        loading: carregandoExclusao,
+    } = useDeletarColaboradorADM();
 
     // Pesquisa
     const [nomeBusca, setNomeBusca] = useState("");
@@ -169,6 +174,49 @@ export default function ColaboradoresADM() {
                     {selecionado ? "Selecionado" : "Editar"}
                 </Text>
             </TouchableOpacity>
+        );
+    }
+
+    async function deletarColaborador() {
+        if (!colaboradorSelecionado) {
+            Alert.alert(
+                "Atenção",
+                "Selecione um colaborador antes de excluir."
+            );
+            return;
+        }
+
+        Alert.alert(
+            "Confirmar exclusão",
+            `Deseja realmente excluir o colaborador ${colaboradorSelecionado.nome}?`,
+            [
+                {
+                    text: "Cancelar",
+                    style: "cancel",
+                },
+                {
+                    text: "Excluir",
+                    style: "destructive",
+                    onPress: async () => {
+                        const mensagem = await handleDeletarColaboradorADM(
+                            colaboradorSelecionado._id
+                        );
+
+                        if (mensagem) {
+                            setColaboradorSelecionado(null);
+                            limparFormulario();
+
+                            // Atualiza os resultados da busca
+                            await handleBuscarColaboradoresADM(
+                                nomeBusca.trim() || undefined,
+                                emailBusca.trim() || undefined
+                            );
+
+                            Alert.alert("Sucesso", mensagem);
+                        }
+                    },
+                },
+            ]
         );
     }
 
@@ -315,6 +363,20 @@ export default function ColaboradoresADM() {
                                 ) : (
                                     <Text style={styles.botaoPrincipalTexto}>
                                         Salvar alterações
+                                    </Text>
+                                )}
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                style={styles.botaoExcluir}
+                                onPress={deletarColaborador}
+                                disabled={carregandoExclusao || carregandoAtualizacao}
+                            >
+                                {carregandoExclusao ? (
+                                    <ActivityIndicator color="#fff" />
+                                ) : (
+                                    <Text style={styles.botaoExcluirTexto}>
+                                        Excluir colaborador
                                     </Text>
                                 )}
                             </TouchableOpacity>
@@ -483,5 +545,19 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: "#64748b",
         padding: 20,
+    },
+    botaoExcluir: {
+        height: 46,
+        backgroundColor: "#dc2626",
+        borderRadius: 8,
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 10,
+    },
+
+    botaoExcluirTexto: {
+        color: "#fff",
+        fontSize: 14,
+        fontWeight: "700",
     },
 });

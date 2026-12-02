@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { confirmarSenha, validarAdministrador } from "./administrador.validator";
-import { alterarSenhaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM } from "./administrador.service";
+import { alterarSenhaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM, deletarColaboradorADM } from "./administrador.service";
 import { Alert } from "react-native";
 import { useAuthStore } from "@/stores/useAuthStore";
 
@@ -13,7 +13,7 @@ export function useCadastrarADM() {
         nome: string,
         senha: string,
         senhaConfirmada: string
-    ): Promise<String | null> => {
+    ): Promise<string | null> => {
         setLoading(true);
         setError(null);
         setSuccess(false);
@@ -42,7 +42,7 @@ export function useCadastrarADM() {
 
 export function useLogarADM() {
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<String | null>(null);
+    const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
 
     const loginADM = useAuthStore((state) => state.loginAdministrador);
@@ -50,7 +50,7 @@ export function useLogarADM() {
     const handleLogarADM = async (
         nome: string,
         senha: string
-    ): Promise<String | null> => {
+    ): Promise<string | null> => {
         setLoading(true);
         setError(null);
         setSuccess(false);
@@ -85,7 +85,7 @@ export function useAlterarSenhaADM() {
         senhaAtual: string,
         novaSenha: string,
         confirmarNovaSenha: string
-    ): Promise<String | null> => {
+    ): Promise<string | null> => {
         setLoading(true);
         setError(null);
         setSuccess(false);
@@ -114,7 +114,7 @@ export function useAlterarSenhaADM() {
 }
 
 export function useAtualizarColaboradorADM() {
-    const [Loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
 
@@ -123,7 +123,7 @@ export function useAtualizarColaboradorADM() {
         nome?: string,
         email?: string,
         senha?: string
-    ): Promise<String | null> => {
+    ): Promise<string | null> => {
         setLoading(true);
         setError(null);
         setSuccess(false);
@@ -142,14 +142,14 @@ export function useAtualizarColaboradorADM() {
     };
     return {
         handleAtualizarColaboradorADM,
-        Loading,
+        loading,
         error,
         success,
     };
 }
 
 export function useBuscarColaboradoresADM() {
-    const [Loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
     const [colaboradores, setColaboradores] = useState<any[] | null>(null);
@@ -167,7 +167,7 @@ export function useBuscarColaboradoresADM() {
             setSuccess(true);
             return colaboradores;
         } catch (error: unknown) {
-        const mensagemErro = error instanceof Error ? error.message : "Verifique o(s) campo(s) preenchido(s) e tente novamente.";
+            const mensagemErro = error instanceof Error ? error.message : "Verifique o(s) campo(s) preenchido(s) e tente novamente.";
             setError(mensagemErro);
             Alert.alert("Erro", mensagemErro);
             return [];
@@ -177,10 +177,45 @@ export function useBuscarColaboradoresADM() {
     };
     return {
         handleBuscarColaboradoresADM,
-        Loading,
+        loading,
         error,
         success,
         colaboradores,
     };
 }
 
+export function useDeletarColaboradorADM(){
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState(false);
+    const [colaboradorDeletado, setColaboradorDeletado] = useState<any | null>(null);
+
+    const handleDeletarColaboradorADM = async (
+        _id: string
+    ): Promise<string | null> => {
+        setLoading(true);
+        setError(null);
+        setSuccess(false);
+        try {
+            const colaboradorDeletado = await deletarColaboradorADM(_id);
+            setColaboradorDeletado(colaboradorDeletado.colaborador);
+            setSuccess(true);
+            return colaboradorDeletado.mensagem;
+        } catch (error: unknown) {
+            const mensagemErro = error instanceof Error ? error.message : "Colaborador não foi deletado. Tente novamente.";
+            setError(mensagemErro);
+            Alert.alert("Erro", mensagemErro);
+            return null;
+        }
+        finally {
+            setLoading(false);
+        }  
+    };
+    return {
+        handleDeletarColaboradorADM,
+        loading,
+        error,
+        success,
+        colaboradorDeletado,
+    }
+}

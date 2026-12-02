@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { atualizarColaborador, criarColaborador, loginColaborador, perfilColaborador } from "./colaborador.service";
+import { atualizarColaborador, buscarColaboradores, criarColaborador, loginColaborador, perfilColaborador } from "./colaborador.service";
 import { registrarAtividade } from "../log-atividades/log-atividade.service";
 
 export async function cadastrarColaborador(
@@ -78,6 +78,21 @@ export async function alterarColaborador(
     } catch (error: unknown){
         return res.status(400).json({
             mensagem: error instanceof Error ? error.message : "Não foi possível atualizar o colaborador.",
+        });
+    }
+}
+
+export async function procurarColaboradores(
+    req: Request,
+    res: Response
+){
+    try {
+        const { nome, email } = req.body as { nome?: string, email?: string };
+        const resultado = await buscarColaboradores(nome, email);
+        return res.status(200).json(resultado);
+    } catch (error: unknown){
+        return res.status(400).json({
+            mensagem: error instanceof Error ? error.message : "Não foi possível buscar o(s) colaborador(es).",
         });
     }
 }

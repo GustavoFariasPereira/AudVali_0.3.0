@@ -189,3 +189,27 @@ export async function atualizarColaborador(
 
     return true;
 }
+
+function escaparRegEx(texto: string) {
+    return texto.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+}
+
+export async function buscarColaboradores(nome?: string, email?: string) {
+    if (nome && nome.length > 20) {
+        throw new Error("O nome atingiu o limite de 20 caracteres.");
+    }
+
+    if (email && email.length > 254) {
+        throw new Error("O e-mail atingiu o limite de 254 caracteres.");
+    }
+
+    const filtro: Record<string, any> = {};
+
+    if (nome) filtro.nome = { $regex: escaparRegEx(nome), $options: "i" };
+
+    if (email) filtro.email = { $regex: escaparRegEx(email), $options: "i" };
+    
+    const colaboradores = await Colaborador.find(filtro).select("nome email tentativas bloqueado emailVerificado");
+    
+    return colaboradores;
+}

@@ -10,11 +10,12 @@ export function validarColaborador(
         }
     }
 
-    if(email !== undefined){
+    if (email !== undefined) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email || !emailRegex.test(email.trim())) {
-            console.error("E-mail inválido");
-            throw new Error("E-mail inválido");
+        
+        if (!email || email.length > 254 || !emailRegex.test(email.trim())) {
+            console.error("E-mail inválido ou excede o limite de caracteres permitido.");
+            throw new Error("E-mail inválido.");
         }
     }
    

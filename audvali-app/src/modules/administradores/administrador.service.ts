@@ -2,10 +2,13 @@ import { api } from "@/api";
 import { validarAdministrador } from "./administrador.validator";
 import { AxiosError } from "axios";
 import { IUserADM } from "../auths/auth.model";
+import { IAuditoria, IAuditoriaResponse } from "../auditorias/auditoria.model";
+import { IProduto } from "../produtos/produto.model";
 
 interface IADMResponse {
     mensagem: string;
     colaborador?: any;
+    auditoria?: IAuditoriaResponse;
 };
 
 export async function criarADM(
@@ -97,4 +100,20 @@ export async function deletarColaboradorADM(
         }
         throw new Error("Erro desconhecido ao deletar colaborador" + error);
     }   
+}
+
+export async function atualizarAuditoriaADM(
+    _idAuditoria: string, 
+    novosDadosAuditoria: Partial<IAuditoria>, 
+    novosDadosProdutos?: Partial<IProduto>[], 
+    produtosParaRemover?: string[]): Promise<IADMResponse> {
+    try{
+        const { data } = await api.put<IADMResponse>(`/api/administradores/atualizarAuditoria/${_idAuditoria}`, { novosDadosAuditoria, novosDadosProdutos, produtosParaRemover });
+        return data;
+    } catch (error){
+        if(error instanceof AxiosError){
+            throw new Error(error.response?.data.mensagem || "Erro ao atualizar auditoria.");
+        }
+        throw new Error("Erro desconhecido ao atualizar auditoria" + error);
+    }
 }

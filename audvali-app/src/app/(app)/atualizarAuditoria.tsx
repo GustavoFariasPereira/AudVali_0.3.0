@@ -12,9 +12,10 @@ import { useAuditoriaStore, useDadosStore } from "../../stores/useAuditoriaStore
 import { validarInputProduto } from "@/modules/produtos/produto.validator";
 import Auditoria from "../../components/auditoriaComponent";
 import { ordenarLista } from "@/utils/ordenarProdutos";
+import { useAtualizarAuditoriaADM } from "@/modules/administradores/administrador.hook";
 
 export default function AtualizarAuditoria() {
-  const user = useAuthStore((state) => state.user);
+  const tipoUsuario = useAuthStore((state) => state.tipo);
 
   const auditoriaSelecionada = useAuditoriaStore(
     (state) => state.auditoriaSelecionada,
@@ -26,6 +27,11 @@ export default function AtualizarAuditoria() {
     handleAtualizarAuditoria,
     loading: loadingAtualizar,
   } = useAtualizarAuditoria();
+
+  const {
+    handleAtualizarAuditoriaADM,
+    loading: loadingAtualizarADM,
+  } = useAtualizarAuditoriaADM();
 
   const {
     handleDeletarAuditoria,
@@ -71,19 +77,6 @@ export default function AtualizarAuditoria() {
   const ano = hoje.getFullYear();
   const mes = String(hoje.getMonth() + 1).padStart(2, "0");
   const dia = String(hoje.getDate()).padStart(2, "0");
-
-  const auditoriaFallback: IAuditoria = {
-    nome: "Sem nome",
-    produtos: [
-      {
-        codigo: Math.floor(Math.random() * 1000000),
-        nome: "Sem nome",
-        validade: `${dia}/${mes}/${ano}`,
-        quantidade: 0,
-      },
-    ],
-    criadoPor: user ? user.nome : "sem_usuario",
-  };
 
   if (!auditoriaSelecionada || !selecionado) {
     return (
@@ -271,7 +264,12 @@ export default function AtualizarAuditoria() {
       nome: selecionado.nome,
       criadoPor: selecionado.criadoPor,
     };
-    const auditoriaAtualizada = await handleAtualizarAuditoria(
+    const auditoriaAtualizada = tipoUsuario === "colaborador" ?await handleAtualizarAuditoria(
+      selecionado._id!,
+      novosDadosAuditoria,
+      produtosParaEnviar,
+      produtosParaRemover
+    ): await handleAtualizarAuditoriaADM(
       selecionado._id!,
       novosDadosAuditoria,
       produtosParaEnviar,
@@ -327,7 +325,7 @@ export default function AtualizarAuditoria() {
 
       <View style={styles.listContainer}>
         <Auditoria
-          auditoria={selecionado ?? auditoriaFallback}
+          auditoria={selecionado}
           visualizar={false}
           onAlterarProduto={handleAlterarProduto}
           selecionados={selecionados}
@@ -367,7 +365,7 @@ export default function AtualizarAuditoria() {
                 : styles.actionButtonText
             }
           >
-            {loadingAtualizar ? "Atualizando..." : "Atualizar"}
+            {loadingAtualizar || loadingAtualizarADM ? "Atualizando..." : "Atualizar"}
           </Text>
         </TouchableOpacity>
 

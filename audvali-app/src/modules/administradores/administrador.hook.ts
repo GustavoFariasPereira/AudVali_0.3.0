@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { confirmarSenha, validarAdministrador } from "./administrador.validator";
-import { alterarSenhaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM, deletarColaboradorADM } from "./administrador.service";
+import { alterarSenhaADM, atualizarAuditoriaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM, deletarColaboradorADM } from "./administrador.service";
 import { Alert } from "react-native";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { IAuditoria, IAuditoriaResponse } from "../auditorias/auditoria.model";
+import { IProduto } from "../produtos/produto.model";
+import { validarAuditoria } from "../auditorias/auditoria.validator";
+import { validarProduto } from "../produtos/produto.validator";
 
 export function useCadastrarADM() {
     const [loading, setLoading] = useState(false);
@@ -218,4 +222,43 @@ export function useDeletarColaboradorADM(){
         success,
         colaboradorDeletado,
     }
+}
+
+export function useAtualizarAuditoriaADM() {
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<String | null>(null);
+    const [success, setSuccess] = useState(false);
+
+    const handleAtualizarAuditoriaADM = async (
+        _idAuditoria: string,
+        novosDadosAuditoria: Partial<IAuditoria>,
+        novosDadosProdutos?: Partial<IProduto>[],
+        produtosParaRemover?: string[]
+    ): Promise<IAuditoriaResponse | null> => {
+        setLoading(true);
+        setError(null);
+        setSuccess(false);
+        try {
+            validarAuditoria(novosDadosAuditoria.nome, novosDadosAuditoria.criadoPor);
+            for (const produto of novosDadosProdutos|| []) {
+                validarProduto(produto.codigo, produto.nome, produto.validade?.toString(), produto.quantidade);
+            }
+            const auditoriaAtualizada = await atualizarAuditoriaADM(_idAuditoria, novosDadosAuditoria, novosDadosProdutos, produtosParaRemover);
+            setSuccess(true);
+            return auditoriaAtualizada.auditoria || null;
+        } catch (error: unknown) {
+            const mensagemErro = error instanceof Error ? error.message : "Verifique os campos preenchidos e tente novamente.";
+            setError(mensagemErro);
+            Alert.alert("Erro", mensagemErro);
+            return null;
+        } finally {
+            setLoading(false);
+        }
+    };
+    return {
+        handleAtualizarAuditoriaADM,
+        loading,
+        error,
+        success,
+    };
 }

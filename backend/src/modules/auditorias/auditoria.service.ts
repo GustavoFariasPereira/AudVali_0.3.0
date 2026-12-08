@@ -262,3 +262,34 @@ if (novosDadosProdutos && novosDadosProdutos.length > 0) {
 
   return auditoriaExistente;
 }
+
+export async function deletarAuditoriaADM(_idAuditoria: string, _idAdministrador: string) {
+
+  if (!_idAdministrador) {
+    console.error("Não autorizado.");
+    throw new Error("Não autorizado.");
+  }
+
+    const administrador = await Administrador.findById(_idAdministrador).exec();
+
+    if (!administrador) {
+        console.error("Administrador não encontrado.");
+        throw new Error("Administrador não encontrado.");
+    }
+
+    if (!_idAuditoria) {
+        console.error("_id da auditoria inválido.");
+        throw new Error("_id da auditoria inválido.");
+    }
+
+  const auditoriaDeletada = await Auditoria.findOneAndDelete({
+    _id: _idAuditoria,
+  }).exec();
+
+  if (!auditoriaDeletada) {
+    console.error("Auditoria não encontrada ou você não tem permissão para excluí-la.");
+    throw new Error("Auditoria não encontrada ou você não tem permissão para excluí-la.");
+  }
+
+  return auditoriaDeletada;
+}

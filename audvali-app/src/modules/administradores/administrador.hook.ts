@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { confirmarSenha, validarAdministrador } from "./administrador.validator";
-import { alterarSenhaADM, atualizarAuditoriaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM, deletarColaboradorADM } from "./administrador.service";
+import { alterarSenhaADM, atualizarAuditoriaADM, atualizarColaboradorADM, buscarColaboradoresADM, criarADM, deletarAuditoriaADM, deletarColaboradorADM } from "./administrador.service";
 import { Alert } from "react-native";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { IAuditoria, IAuditoriaResponse } from "../auditorias/auditoria.model";
@@ -257,6 +257,36 @@ export function useAtualizarAuditoriaADM() {
     };
     return {
         handleAtualizarAuditoriaADM,
+        loading,
+        error,
+        success,
+    };
+}
+
+export function useDeletarAuditoriaADM() {
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<String | null>(null);
+    const [success, setSuccess] = useState(false);
+
+    const handleDeletarAuditoriaADM = async (_idAuditoria: string): Promise<IAuditoriaResponse | null> => {
+        setLoading(true);
+        setError(null);
+        setSuccess(false);
+        try {
+            const auditoriaExcluida = await deletarAuditoriaADM(_idAuditoria);
+            setSuccess(true);
+            return auditoriaExcluida.auditoria || null;
+        } catch (error: unknown) {
+            const mensagemErro = error instanceof Error ? error.message : "Verifique os campos preenchidos e tente novamente.";
+            setError(mensagemErro);
+            Alert.alert("Erro", mensagemErro);
+            return null;
+        } finally {
+            setLoading(false);
+        }
+    };
+    return {
+        handleDeletarAuditoriaADM,
         loading,
         error,
         success,

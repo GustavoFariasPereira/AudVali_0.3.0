@@ -12,7 +12,7 @@ import { useAuditoriaStore, useDadosStore } from "../../stores/useAuditoriaStore
 import { validarInputProduto } from "@/modules/produtos/produto.validator";
 import Auditoria from "../../components/auditoriaComponent";
 import { ordenarLista } from "@/utils/ordenarProdutos";
-import { useAtualizarAuditoriaADM } from "@/modules/administradores/administrador.hook";
+import { useAtualizarAuditoriaADM, useDeletarAuditoriaADM } from "@/modules/administradores/administrador.hook";
 
 export default function AtualizarAuditoria() {
   const tipoUsuario = useAuthStore((state) => state.tipo);
@@ -36,6 +36,10 @@ export default function AtualizarAuditoria() {
   const {
     handleDeletarAuditoria,
   } = useDeletarAuditoria();
+
+  const {
+    handleDeletarAuditoriaADM,
+  } = useDeletarAuditoriaADM();
 
   const [selecionado, setSelecionado] = useState<IAuditoria | null>(null);
   const [produtosParaRemover, setProdutosParaRemover] = useState<string[]>([]);
@@ -107,7 +111,9 @@ export default function AtualizarAuditoria() {
             if (!selecionado._id)
               return Alert.alert("Erro", "Auditoria não encontrada");
 
-            await handleDeletarAuditoria(selecionado._id);
+            tipoUsuario === "colaborador" ? 
+            await handleDeletarAuditoria(selecionado._id) : 
+            await handleDeletarAuditoriaADM(selecionado._id);
             removerItem(selecionado._id);
             limparSelecao();
             router.replace("/");

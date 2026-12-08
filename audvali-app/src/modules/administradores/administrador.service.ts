@@ -117,3 +117,17 @@ export async function atualizarAuditoriaADM(
         throw new Error("Erro desconhecido ao atualizar auditoria" + error);
     }
 }
+
+export async function deletarAuditoriaADM(
+    _idAuditoria: string
+): Promise<IADMResponse>{
+    try{
+        const { data } = await api.delete<IADMResponse>(`/api/administradores/deletarAuditoria/${_idAuditoria}`);
+        return data;
+    } catch (error){
+        if(error instanceof AxiosError){
+            throw new Error(error.response?.data.mensagem || "Erro ao deletar auditoria.");
+        }
+        throw new Error("Erro desconhecido ao deletar auditoria" + error);
+    }
+}

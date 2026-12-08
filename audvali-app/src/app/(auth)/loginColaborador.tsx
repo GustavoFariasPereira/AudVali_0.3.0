@@ -19,9 +19,8 @@ export default function LoginColaboradorScreen(){
        setLoginResponse(await handleLogin(usuario, senha, modoAdmin));
        if(modoAdmin && loginResponse?.senhaExpirou){
          router.replace("/alterarSenha");
-       } else if(modoAdmin){
-         router.replace("/colaboradores");
-       } else{
+       } 
+       else{
          router.replace("/");
        }
     };

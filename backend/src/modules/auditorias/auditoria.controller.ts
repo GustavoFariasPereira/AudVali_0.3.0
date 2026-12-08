@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { atualizarAuditoria, buscarAuditorias, criarAuditoria, deletarAuditoria } from "./auditoria.service";
+import { atualizarAuditoria, atualizarAuditoriaADM, buscarAuditorias, criarAuditoria, deletarAuditoria } from "./auditoria.service";
 import { IAuditoria } from "./auditoria.model";
 import { IProduto } from "../produtos/produto.model";
 
@@ -92,4 +92,37 @@ try {
       mensagem: error instanceof Error ? error.message : "Não foi possível excluir a auditoria.",
     });
   }
+}
+
+export async function alterarAuditoriaADM(
+    req: Request,
+    res: Response
+) {
+    try {
+        const { _idAuditoria } = req.params;
+        const _idAdministrador = req.administradorId as string;
+        
+        const { novosDadosAuditoria, novosDadosProdutos, produtosParaRemover } = req.body as {
+            novosDadosAuditoria: Partial<IAuditoria>;
+            novosDadosProdutos?: Partial<IProduto>[];
+            produtosParaRemover?: string[];
+        };
+
+        if (!_idAuditoria || typeof _idAuditoria !== 'string') {
+            return res.status(400).json({
+                mensagem: "_id da auditoria inválido.",
+            });
+        }
+
+        const auditoriaAtualizada = await atualizarAuditoriaADM(_idAuditoria, _idAdministrador, novosDadosAuditoria, novosDadosProdutos, produtosParaRemover);
+
+        return res.status(200).json({
+            mensagem: "Auditoria atualizada com sucesso.",
+            auditoria: auditoriaAtualizada,
+        });
+    } catch (error: unknown) {
+        return res.status(400).json({
+            mensagem: error instanceof Error ? error.message : "Não foi possível atualizar auditoria.",
+        });
+    }
 }

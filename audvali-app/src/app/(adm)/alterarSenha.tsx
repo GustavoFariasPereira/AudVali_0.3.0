@@ -19,7 +19,7 @@ export default function AlterarSenhaScreen(){
         [
             { 
             text: "Avançar", 
-            onPress: () => router.replace("/loginColaborador")
+            onPress: () => router.replace("/login")
             },
         ]
         );

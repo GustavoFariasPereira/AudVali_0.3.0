@@ -7,6 +7,7 @@ import {
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     pagina: number;
@@ -39,14 +40,18 @@ export function LogsPaginacao({
                 <Ionicons
                     name="chevron-back"
                     size={20}
-                    color="#334155"
+                    color={Colors.brand.primary}
                 />
+
                 <Text style={styles.textoBotao}>Anterior</Text>
             </TouchableOpacity>
 
             <View style={styles.info}>
                 {carregando ? (
-                    <ActivityIndicator size="small" color="#2563EB" />
+                    <ActivityIndicator
+                        size="small"
+                        color={Colors.brand.primary}
+                    />
                 ) : (
                     <Text style={styles.textoPagina}>
                         {pagina} de {totalPaginas}
@@ -63,10 +68,11 @@ export function LogsPaginacao({
                 onPress={() => onMudarPagina(pagina + 1)}
             >
                 <Text style={styles.textoBotao}>Próxima</Text>
+
                 <Ionicons
                     name="chevron-forward"
                     size={20}
-                    color="#334155"
+                    color={Colors.brand.primary}
                 />
             </TouchableOpacity>
         </View>
@@ -78,7 +84,9 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         borderRadius: 10,
         padding: 10,
     },
@@ -97,7 +105,7 @@ const styles = StyleSheet.create({
     textoBotao: {
         fontSize: 12,
         fontWeight: "600",
-        color: "#334155",
+        color: Colors.brand.lightest,
     },
 
     info: {
@@ -108,6 +116,6 @@ const styles = StyleSheet.create({
     textoPagina: {
         fontSize: 13,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 });

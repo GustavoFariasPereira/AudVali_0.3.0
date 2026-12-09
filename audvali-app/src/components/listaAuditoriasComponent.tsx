@@ -40,7 +40,10 @@ export default function Lista({
             <View style={styles.dot} />
             <Text style={styles.subtitle}>
               {item.produtos?.length || 0}{" "}
-              {item.produtos?.length === 1 ? "item" : "itens"}
+              {item.produtos?.length === 1 ? "item" : "itens "}
+            </Text>
+            <Text style={styles.subtitle}>
+              {"Gerado por: " + item.criadoPor || "Desconhecido"}
             </Text>
           </View>
         </View>

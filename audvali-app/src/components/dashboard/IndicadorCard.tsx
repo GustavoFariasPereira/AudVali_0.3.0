@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     titulo: string;
@@ -8,24 +9,30 @@ interface Props {
 }
 
 export function IndicadorCard({ titulo, valor, icone }: Props) {
-    return (
-        <View style={styles.card}>
-            <View style={styles.iconContainer}>
-                <Ionicons name={icone} size={24} color="#2563EB" />
-            </View>
-
-            <Text style={styles.valor}>{valor}</Text>
-
-            <Text style={styles.titulo}>{titulo}</Text>
+return (
+    <View style={styles.card}>
+        <View style={styles.iconContainer}>
+            <Ionicons
+                name={icone}
+                size={24}
+                color={Colors.brand.primary}
+            />
         </View>
-    );
+
+        <Text style={styles.valor}>{valor}</Text>
+
+        <Text style={styles.titulo}>{titulo}</Text>
+    </View>
+);
 }
 
 const styles = StyleSheet.create({
     card: {
         flex: 1,
         minWidth: 145,
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         borderRadius: 12,
         padding: 16,
         gap: 10,
@@ -36,7 +43,9 @@ const styles = StyleSheet.create({
         width: 42,
         height: 42,
         borderRadius: 10,
-        backgroundColor: "#EFF6FF",
+        backgroundColor: Colors.brand.darkest,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         alignItems: "center",
         justifyContent: "center",
     },
@@ -44,11 +53,11 @@ const styles = StyleSheet.create({
     valor: {
         fontSize: 26,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 
     titulo: {
         fontSize: 13,
-        color: "#64748B",
+        color: Colors.brand.gray,
     },
 });

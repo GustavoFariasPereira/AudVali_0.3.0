@@ -10,13 +10,13 @@ export function validarCadastroColaborador(
     }
     
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email.trim())) {
-        throw new Error("E-mail inválido");
+    if (!email || email.length > 254 || !emailRegex.test(email.trim())) {
+        throw new Error("E-mail inválido ou excede o limite de caracteres permitido.");
     }
 
     const regexSenha = /^[a-zA-Z0-9]{8}$/;
     if (!senha || senha.length < 8 || !regexSenha.test(senha)) {
-        throw new Error("A senha deve possuir pelo menos 8 caracteres e conter apenas letras e números");
+        throw new Error("A senha deve possuir 8 caracteres e conter apenas letras e números");
     }
 }
 

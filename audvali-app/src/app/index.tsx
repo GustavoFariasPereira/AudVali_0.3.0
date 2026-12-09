@@ -77,7 +77,6 @@ export default function Index() {
         onPress: async () => {
           setSaindo(true);
           await logout();
-          // sem router.replace: o RootLayout redireciona quando isAuthenticated vira false
         },
       },
     ]);
@@ -112,10 +111,17 @@ export default function Index() {
 
           <View style={styles.buttonGap}>
 
+            <TouchableOpacity
+              style={styles.buttonPrimary}
+              activeOpacity={0.8}
+              onPress={() => router.push("/(app)/menuAuditorias" as any)}
+            >
+              <Text style={styles.buttonPrimaryText}>Acessar Auditorias</Text>
+            </TouchableOpacity>
             {tipoUsuario === "administrador" && (
               <TouchableOpacity
                 style={
-                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
+                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline1
                 }
                 activeOpacity={0.7}
                 disabled={isDisabled || !isOnline}
@@ -133,18 +139,10 @@ export default function Index() {
               </TouchableOpacity>
             )}
 
-            <TouchableOpacity
-              style={styles.buttonPrimary}
-              activeOpacity={0.8}
-              onPress={() => router.push("/(app)/menuAuditorias" as any)}
-            >
-              <Text style={styles.buttonPrimaryText}>Acessar Auditorias</Text>
-            </TouchableOpacity>
-
             {tipoUsuario === "colaborador" && (
               <TouchableOpacity
                 style={
-                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
+                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline2
                 }
                 activeOpacity={0.7}
                 disabled={isDisabled || !isOnline}
@@ -165,7 +163,7 @@ export default function Index() {
             {tipoUsuario === "administrador" && (
               <TouchableOpacity
                 style={
-                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline
+                  isDisabled ? styles.buttonOutlineDisabled : styles.buttonOutline2
                 }
                 activeOpacity={0.7}
                 disabled={isDisabled || !isOnline}
@@ -282,9 +280,17 @@ const styles = StyleSheet.create({
   buttonPrimaryText: {
     color: Colors.brand.darkest,
     fontWeight: "bold",
-    fontSize: 18,
+    fontSize: 16,
   },
-  buttonOutline: {
+  buttonOutline1: {
+    backgroundColor: Colors.brand.border,
+    paddingVertical: 16,
+    borderRadius: 16,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: Colors.brand.border,
+  },
+  buttonOutline2: {
     paddingVertical: 16,
     borderRadius: 16,
     alignItems: "center",

@@ -25,7 +25,7 @@ export default function AppLayout(){
             <Stack.Screen
                 name="dashboard"
                 options={{
-                title: "        Painel Administrativo",
+                title: "    Painel Administrativo",
                 headerLeft: () => (
                     <TouchableOpacity
                     onPress={() => router.back()}
@@ -87,7 +87,7 @@ export default function AppLayout(){
             <Stack.Screen
                 name="colaboradores"
                 options={{
-                title: "        Painel Colaboradores",
+                title: "    Painel Colaboradores",
                 headerLeft: () => (
                     <TouchableOpacity
                     onPress={() => router.back()}

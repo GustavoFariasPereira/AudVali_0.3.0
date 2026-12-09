@@ -11,6 +11,7 @@ import {
 import DateTimePicker, {
     DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     label: string;
@@ -59,7 +60,7 @@ export function DateField({ label, value, onChange }: Props) {
         setVisivel(false);
     }
 
-    return (
+return (
         <View style={styles.container}>
             <Text style={styles.label}>{label}</Text>
 
@@ -88,6 +89,7 @@ export function DateField({ label, value, onChange }: Props) {
                     mode="date"
                     display="default"
                     onChange={tratarAlteracao}
+                    themeVariant="dark"
                     maximumDate={new Date()}
                 />
             )}
@@ -141,21 +143,21 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 13,
         fontWeight: "600",
-        color: "#475569",
+        color: Colors.brand.lightest,
     },
 
     campo: {
         minHeight: 46,
         justifyContent: "center",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.darkest,
         borderWidth: 1,
-        borderColor: "#CBD5E1",
+        borderColor: Colors.brand.border,
         borderRadius: 8,
         paddingHorizontal: 12,
     },
 
     valor: {
-        color: "#1E293B",
+        color: Colors.brand.lightest,
         fontSize: 13,
     },
 
@@ -165,20 +167,23 @@ const styles = StyleSheet.create({
 
     textoLimpar: {
         fontSize: 11,
-        color: "#64748B",
+        color: Colors.brand.primary,
+        fontWeight: "600",
     },
 
     modalFundo: {
         flex: 1,
         justifyContent: "flex-end",
-        backgroundColor: "rgba(0,0,0,0.4)",
+        backgroundColor: "rgba(0,0,0,0.65)",
     },
 
     modalConteudo: {
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
         borderTopLeftRadius: 18,
         borderTopRightRadius: 18,
         padding: 16,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
     },
 
     modalHeader: {
@@ -188,7 +193,8 @@ const styles = StyleSheet.create({
     },
 
     acaoModal: {
-        color: "#2563EB",
-        fontWeight: "600",
+        color: Colors.brand.primary,
+        fontWeight: "700",
+        fontSize: 14,
     },
-});
+});  

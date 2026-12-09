@@ -10,6 +10,7 @@ import { LogsLista } from "@/components/dashboard/LogsLista";
 import { LogsPaginacao } from "@/components/dashboard/LogsPaginacao";
 import { useEffect } from "react";
 import { IColaboradorLog } from "@/modules/log-atividades/log-atividade.model";
+import { Colors } from "../../assets/colors/paleta01";
 
 export default function DashboardScreen() {
     const {
@@ -114,7 +115,7 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#F5F6FA",
+        backgroundColor: Colors.brand.darkest,
     },
 
     content: {
@@ -125,6 +126,6 @@ const styles = StyleSheet.create({
 
     separador: {
         height: 1,
-        backgroundColor: "#E1E4EA",
+        backgroundColor: Colors.brand.border,
     },
 });

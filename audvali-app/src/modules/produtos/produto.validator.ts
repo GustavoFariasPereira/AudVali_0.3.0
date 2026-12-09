@@ -41,7 +41,7 @@ export function validarInputProduto(
     case "nome":
         if (!valor || valor.trim() === "") return "Nome é obrigatório!";
         if (valor.length > 60) return "Nome maior que 60 letras!";
-        if (!/^(?!\s)[a-zA-Z0-9\p{L} ]+(?<!\s)$/u.test(valor.trim())) return "Nome deve conter apenas letras (com acentos), números e espaços!";
+        if (!/^(?!\s)[a-zA-Z0-9\p{L}\s,\-()]+(?<!\s)$/u.test(valor.trim())) return "Nome deve conter apenas letras (com acentos), números e espaços!";
         break;
     case "validade":
         const partes = valor.split("/");

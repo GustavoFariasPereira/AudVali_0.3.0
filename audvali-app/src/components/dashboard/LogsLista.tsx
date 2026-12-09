@@ -3,6 +3,7 @@ import { View, Text, FlatList, StyleSheet } from "react-native";
 import { ILogResponse } from "@/modules/log-atividades/log-atividade.model";
 
 import { LogCard } from "./LogCard";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     dados: ILogResponse | null;
@@ -68,22 +69,24 @@ const styles = StyleSheet.create({
     titulo: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 
     total: {
         fontSize: 12,
-        color: "#64748B",
+        color: Colors.brand.primary,
+        fontWeight: "600",
     },
 
     info: {
-        color: "#64748B",
+        color: Colors.brand.gray,
         textAlign: "center",
         padding: 20,
     },
 
     erro: {
-        color: "#DC2626",
+        color: Colors.brand.red,
         fontSize: 13,
+        fontWeight: "500",
     },
 });

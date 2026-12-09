@@ -8,6 +8,7 @@ import {
 } from "react-native";
 
 import { DateField } from "./DateField";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     onBuscar: (inicio: Date, fim: Date) => Promise<void>;
@@ -112,10 +113,12 @@ export function DashboardPeriodo({
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
         borderRadius: 12,
         padding: 16,
         gap: 14,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         elevation: 2,
     },
 
@@ -126,12 +129,12 @@ const styles = StyleSheet.create({
     titulo: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 
     descricao: {
         fontSize: 12,
-        color: "#64748B",
+        color: Colors.brand.gray,
     },
 
     datas: {
@@ -141,7 +144,7 @@ const styles = StyleSheet.create({
 
     botao: {
         height: 46,
-        backgroundColor: "#2563EB",
+        backgroundColor: Colors.brand.primary,
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "center",
@@ -152,13 +155,14 @@ const styles = StyleSheet.create({
     },
 
     botaoTexto: {
-        color: "#FFFFFF",
-        fontWeight: "600",
+        color: Colors.brand.darkest,
+        fontWeight: "700",
         fontSize: 14,
     },
 
     erro: {
-        color: "#DC2626",
+        color: Colors.brand.red,
         fontSize: 12,
+        fontWeight: "500",
     },
 });

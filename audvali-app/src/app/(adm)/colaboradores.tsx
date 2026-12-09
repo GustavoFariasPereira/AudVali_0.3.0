@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
     ActivityIndicator,
     Alert,
@@ -14,6 +14,7 @@ import {
 import { useBuscarColaboradoresADM, useAtualizarColaboradorADM, useDeletarColaboradorADM } from "@/modules/administradores/administrador.hook";
 
 import type { IColaboradorADM } from "@/modules/administradores/administrador.model";
+import { Colors } from "../../assets/colors/paleta01";
 
 export default function ColaboradoresADM() {
     // Hooks
@@ -252,6 +253,7 @@ export default function ColaboradoresADM() {
                         <TextInput
                             style={styles.input}
                             placeholder="Digite o nome"
+                            placeholderTextColor={Colors.brand.gray}
                             value={nomeBusca}
                             onChangeText={setNomeBusca}
                             autoCapitalize="words"
@@ -264,6 +266,7 @@ export default function ColaboradoresADM() {
                         <TextInput
                             style={styles.input}
                             placeholder="Digite o e-mail"
+                            placeholderTextColor={Colors.brand.gray}
                             value={emailBusca}
                             onChangeText={setEmailBusca}
                             keyboardType="email-address"
@@ -320,6 +323,7 @@ export default function ColaboradoresADM() {
                                 value={nome}
                                 onChangeText={setNome}
                                 placeholder="Nome do colaborador"
+                                placeholderTextColor={Colors.brand.gray}
                             />
 
                             <Text style={styles.label}>
@@ -331,6 +335,7 @@ export default function ColaboradoresADM() {
                                 value={email}
                                 onChangeText={setEmail}
                                 placeholder="E-mail do colaborador"
+                                placeholderTextColor={Colors.brand.gray}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
                             />
@@ -344,6 +349,7 @@ export default function ColaboradoresADM() {
                                 value={senha}
                                 onChangeText={setSenha}
                                 placeholder="Deixe vazio para manter a atual"
+                                placeholderTextColor={Colors.brand.gray}
                                 secureTextEntry
                                 autoCapitalize="none"
                             />
@@ -405,83 +411,96 @@ export default function ColaboradoresADM() {
     );
 }
 
+
 const styles = StyleSheet.create({
     container: {
         padding: 20,
         paddingBottom: 40,
-        backgroundColor: "#f8fafc",
+        backgroundColor: Colors.brand.darkest,
         flexGrow: 1,
     },
+
     titulo: {
         fontSize: 25,
         fontWeight: "800",
-        color: "#0f172a",
+        color: Colors.brand.lightest,
         marginBottom: 6,
     },
+
     descricao: {
         fontSize: 14,
-        color: "#64748b",
+        color: Colors.brand.gray,
         lineHeight: 21,
         marginBottom: 24,
     },
+
     secao: {
-        backgroundColor: "#fff",
+        backgroundColor: Colors.brand.surface,
         borderRadius: 12,
         padding: 16,
         marginBottom: 20,
         borderWidth: 1,
-        borderColor: "#e2e8f0",
+        borderColor: Colors.brand.border,
     },
+
     secaoTitulo: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#0f172a",
+        color: Colors.brand.lightest,
         marginBottom: 14,
     },
+
     label: {
         fontSize: 13,
         fontWeight: "600",
-        color: "#334155",
+        color: Colors.brand.lightest,
         marginBottom: 7,
         marginTop: 10,
     },
+
     input: {
         height: 46,
         borderWidth: 1,
-        borderColor: "#cbd5e1",
+        borderColor: Colors.brand.border,
         borderRadius: 8,
         paddingHorizontal: 12,
         fontSize: 14,
-        color: "#0f172a",
-        backgroundColor: "#fff",
+        color: Colors.brand.lightest,
+        backgroundColor: Colors.brand.darkest,
     },
+
     botaoPrincipal: {
         height: 46,
-        backgroundColor: "#2563eb",
+        backgroundColor: Colors.brand.primary,
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "center",
         marginTop: 18,
     },
+
     botaoPrincipalTexto: {
-        color: "#fff",
+        color: Colors.brand.darkest,
         fontSize: 14,
         fontWeight: "700",
     },
+
     dica: {
         fontSize: 12,
-        color: "#64748b",
+        color: Colors.brand.gray,
         marginTop: 10,
         lineHeight: 18,
     },
+
     resultadoQuantidade: {
-        color: "#64748b",
+        color: Colors.brand.primary,
         fontSize: 13,
+        fontWeight: "600",
     },
+
     card: {
-        backgroundColor: "#fff",
+        backgroundColor: Colors.brand.surface,
         borderWidth: 1,
-        borderColor: "#e2e8f0",
+        borderColor: Colors.brand.border,
         borderRadius: 10,
         padding: 14,
         marginBottom: 10,
@@ -489,66 +508,80 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "space-between",
     },
+
     cardSelecionado: {
-        borderColor: "#2563eb",
-        backgroundColor: "#eff6ff",
+        borderColor: Colors.brand.primary,
+        backgroundColor: "#56201D",
     },
+
     cardConteudo: {
         flexDirection: "row",
         alignItems: "center",
         flex: 1,
     },
+
     avatar: {
         width: 42,
         height: 42,
         borderRadius: 21,
-        backgroundColor: "#dbeafe",
+        backgroundColor: Colors.brand.darkest,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         alignItems: "center",
         justifyContent: "center",
         marginRight: 12,
     },
+
     avatarTexto: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#1d4ed8",
+        color: Colors.brand.primary,
     },
+
     cardInformacoes: {
         flex: 1,
     },
+
     cardNome: {
         fontSize: 14,
         fontWeight: "700",
-        color: "#0f172a",
+        color: Colors.brand.lightest,
     },
+
     cardEmail: {
         fontSize: 12,
-        color: "#64748b",
+        color: Colors.brand.gray,
         marginTop: 4,
     },
+
     cardAcao: {
-        color: "#2563eb",
+        color: Colors.brand.primary,
         fontSize: 12,
         fontWeight: "700",
         marginLeft: 8,
     },
+
     botaoCancelar: {
         alignItems: "center",
         padding: 12,
         marginTop: 8,
     },
+
     botaoCancelarTexto: {
-        color: "#64748b",
+        color: Colors.brand.gray,
         fontWeight: "600",
         fontSize: 13,
     },
+
     listaVazia: {
         textAlign: "center",
-        color: "#64748b",
+        color: Colors.brand.gray,
         padding: 20,
     },
+
     botaoExcluir: {
         height: 46,
-        backgroundColor: "#dc2626",
+        backgroundColor: Colors.brand.red,
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "center",
@@ -556,7 +589,7 @@ const styles = StyleSheet.create({
     },
 
     botaoExcluirTexto: {
-        color: "#fff",
+        color: Colors.brand.lightest,
         fontSize: 14,
         fontWeight: "700",
     },

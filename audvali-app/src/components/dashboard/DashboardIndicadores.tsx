@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { IDashboard } from "@/modules/dashboards/dashboard.model";
 
 import { IndicadorCard } from "./IndicadorCard";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     dados: IDashboard | null;
@@ -70,13 +71,14 @@ const styles = StyleSheet.create({
     },
 
     info: {
-        color: "#64748B",
+        color: Colors.brand.gray,
         textAlign: "center",
         padding: 20,
     },
 
     erro: {
-        color: "#DC2626",
+        color: Colors.brand.red,
         fontSize: 13,
+        fontWeight: "500",
     },
 });

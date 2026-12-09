@@ -1,3 +1,4 @@
+import { Colors } from "../../assets/colors/paleta01";
 import { useState } from "react";
 import {
     View,
@@ -112,7 +113,7 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 13,
         fontWeight: "600",
-        color: "#475569",
+        color: Colors.brand.lightest,
     },
 
     campo: {
@@ -121,25 +122,27 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: "#CBD5E1",
-        backgroundColor: "#FFFFFF",
+        borderColor: Colors.brand.border,
+        backgroundColor: Colors.brand.darkest,
     },
 
     valor: {
         fontSize: 13,
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 
     fundo: {
         flex: 1,
-        backgroundColor: "rgba(0,0,0,0.4)",
+        backgroundColor: "rgba(0,0,0,0.65)",
         justifyContent: "center",
         padding: 24,
     },
 
     modal: {
         maxHeight: "75%",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         borderRadius: 14,
         padding: 18,
     },
@@ -147,23 +150,23 @@ const styles = StyleSheet.create({
     titulo: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
         marginBottom: 12,
     },
 
     opcao: {
         paddingVertical: 14,
         borderBottomWidth: 1,
-        borderBottomColor: "#F1F5F9",
+        borderBottomColor: Colors.brand.border,
     },
 
     opcaoTexto: {
-        color: "#475569",
+        color: Colors.brand.gray,
         fontSize: 14,
     },
 
     opcaoAtiva: {
-        color: "#2563EB",
+        color: Colors.brand.yellow,
         fontWeight: "700",
     },
 
@@ -174,7 +177,7 @@ const styles = StyleSheet.create({
     },
 
     fecharTexto: {
-        color: "#2563EB",
+        color: Colors.brand.primary,
         fontWeight: "600",
     },
 });

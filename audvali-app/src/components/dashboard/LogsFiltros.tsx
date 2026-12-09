@@ -14,6 +14,7 @@ import {
 
 import { DateField } from "./DateField";
 import { FiltroSelect } from "./FiltroSelect";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     filtros: IFiltroLogs;
@@ -190,7 +191,9 @@ export function LogsFiltros({
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         borderRadius: 12,
         padding: 16,
         gap: 14,
@@ -206,12 +209,12 @@ const styles = StyleSheet.create({
     titulo: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 
     limpar: {
         fontSize: 12,
-        color: "#2563EB",
+        color: Colors.brand.primary,
         fontWeight: "600",
     },
 
@@ -222,7 +225,7 @@ const styles = StyleSheet.create({
 
     botao: {
         height: 46,
-        backgroundColor: "#2563EB",
+        backgroundColor: Colors.brand.primary,
         borderRadius: 8,
         justifyContent: "center",
         alignItems: "center",
@@ -233,12 +236,13 @@ const styles = StyleSheet.create({
     },
 
     botaoTexto: {
-        color: "#FFFFFF",
-        fontWeight: "600",
+        color: Colors.brand.darkest,
+        fontWeight: "700",
     },
 
     erro: {
-        color: "#DC2626",
+        color: Colors.brand.red,
         fontSize: 12,
+        fontWeight: "500",
     },
 });

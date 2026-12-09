@@ -28,7 +28,7 @@ export default function RootLayout() {
         const dentroDoAuth = segments[0] === "(auth)";
 
         if (!isAuthenticated && !dentroDoAuth) {
-            router.replace("/(auth)/loginColaborador");
+            router.replace("/(auth)/login");
             return;
         }
 

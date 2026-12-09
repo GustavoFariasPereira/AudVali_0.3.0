@@ -2,6 +2,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { IColaboradorLog, ILogAtividade } from "@/modules/log-atividades/log-atividade.model";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface Props {
     log: ILogAtividade;
@@ -60,13 +61,17 @@ export function LogCard({ log }: Props) {
                     <Ionicons
                         name={log.sucesso ? "checkmark-circle" : "alert-circle"}
                         size={14}
-                        color={log.sucesso ? "#15803D" : "#DC2626"}
+                        color={log.sucesso ? Colors.brand.green : Colors.brand.red}
                     />
 
                     <Text
                         style={[
                             styles.statusTexto,
-                            { color: log.sucesso ? "#15803D" : "#DC2626" },
+                            {
+                                color: log.sucesso
+                                    ? Colors.brand.green
+                                    : Colors.brand.red,
+                            },
                         ]}
                     >
                         {log.sucesso ? "Sucesso" : "Falha"}
@@ -95,7 +100,11 @@ export function LogCard({ log }: Props) {
             )}
 
             <View style={styles.footer}>
-                <Ionicons name="time-outline" size={15} color="#64748B" />
+                <Ionicons
+                    name="time-outline"
+                    size={15}
+                    color={Colors.brand.gray}
+                />
 
                 <Text style={styles.data}>{dataFormatada}</Text>
             </View>
@@ -105,7 +114,9 @@ export function LogCard({ log }: Props) {
 
 const styles = StyleSheet.create({
     card: {
-        backgroundColor: "#FFFFFF",
+        backgroundColor: Colors.brand.surface,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
         borderRadius: 12,
         padding: 16,
         gap: 12,
@@ -127,12 +138,12 @@ const styles = StyleSheet.create({
     acao: {
         fontSize: 15,
         fontWeight: "700",
-        color: "#1E293B",
+        color: Colors.brand.lightest,
     },
 
     recurso: {
         fontSize: 12,
-        color: "#64748B",
+        color: Colors.brand.gray,
         textTransform: "capitalize",
     },
 
@@ -146,11 +157,11 @@ const styles = StyleSheet.create({
     },
 
     sucesso: {
-        backgroundColor: "#DCFCE7",
+        backgroundColor: "#123D30",
     },
 
     falha: {
-        backgroundColor: "#FEE2E2",
+        backgroundColor: "#4A1717",
     },
 
     statusTexto: {
@@ -160,7 +171,7 @@ const styles = StyleSheet.create({
 
     identificador: {
         fontSize: 12,
-        color: "#64748B",
+        color: Colors.brand.gray,
     },
 
     footer: {
@@ -168,12 +179,12 @@ const styles = StyleSheet.create({
         alignItems: "center",
         gap: 6,
         borderTopWidth: 1,
-        borderTopColor: "#F1F5F9",
+        borderTopColor: Colors.brand.border,
         paddingTop: 10,
     },
 
     data: {
         fontSize: 12,
-        color: "#64748B",
+        color: Colors.brand.gray,
     },
 });

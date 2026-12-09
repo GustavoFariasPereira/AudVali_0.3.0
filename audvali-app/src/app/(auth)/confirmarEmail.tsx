@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Alert, KeyboardAvoidingView, Platform, View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native"
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useConfirmarEmail, useReenviarCodigo } from "@/modules/emails/email.hook";
+import { Colors } from "../../assets/colors/paleta01";
 
 export default function ConfirmaEmailScreen(){
     const router = useRouter();
@@ -32,88 +33,135 @@ export default function ConfirmaEmailScreen(){
         Alert.alert("Sucesso", "E-mail confirmado",[
             {
                 text: "Avançar",
-                onPress: () => router.replace("/(auth)/loginColaborador")
+                onPress: () => router.replace("/(auth)/login")
             }
         ]);
     };
-    return (
-        <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-            style={styles.container}
+return (
+    <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={styles.container}
+    >
+        <View style={styles.innerContainer}>
+        <Text style={styles.logo}>Confirmar E-mail</Text>
+        {(errorConfirmar || errorReenviar) && (
+            <Text style={styles.errorText}>
+            {errorConfirmar || errorReenviar}
+            </Text>
+        )}
+
+        <Text style={styles.label}>Código de Confirmação</Text>
+        <TextInput
+            style={[styles.input, errorConfirmar && !codigo && styles.inputError]}
+            placeholder="Digite o código enviado para o seu e-mail."
+            placeholderTextColor={Colors.brand.gray}
+            value={codigo}
+            onChangeText={setCodigo}
+            keyboardType="numeric"
+            maxLength={6}
+        />
+
+        <TouchableOpacity
+            style={[
+            styles.button,
+            styles.secondaryButton,
+            (tempoRestante > 0 || loadingReenviar) && styles.buttonDisabled,
+            ]}
+            onPress={onReenviarCodigoPress}
+            disabled={tempoRestante > 0 || loadingReenviar}
         >
-            <View style={styles.innerContainer}>
-                <Text style={styles.logo}>Confirmar E-mail</Text>
-                {(errorConfirmar || errorReenviar) && (
-                    <Text style={styles.errorText}>
-                        {errorConfirmar || errorReenviar}
-                    </Text>
-                )}
-                <Text style={styles.label}>Código de Confirmação</Text>
-                <TextInput
-                    style={[styles.input, errorConfirmar && !codigo && styles.inputError]}
-                    placeholder="Digite o código enviado para o seu e-mail."
-                    value={codigo}
-                    onChangeText={setCodigo}
-                    keyboardType="numeric"
-                    maxLength={6}
-                />
-                <TouchableOpacity
-                    style={styles.button}
-                    onPress={onReenviarCodigoPress}
-                    disabled={tempoRestante > 0 || loadingReenviar}
-                >
-                    <Text style={styles.buttonText}>
-                        {tempoRestante > 0
-                        ? `Reenviar código (${tempoRestante}s)`
-                        : "Reenviar código"}
-                    </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    style={styles.button}
-                    onPress={onConfirmarEmailPress}
-                    disabled={loadingConfirmar}
-                >
-                    {loadingConfirmar ? (
-                        <ActivityIndicator color="#FFF" />
-                    ) : (
-                        <Text style={styles.buttonText}>Confirmar</Text>
-                    )}
-                </TouchableOpacity>
-            </View>
-        </KeyboardAvoidingView>
+            <Text style={styles.secondaryButtonText}>
+            {tempoRestante > 0
+                ? `Reenviar código (${tempoRestante}s)`
+                : "Reenviar código"}
+            </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+            style={[styles.button, loadingConfirmar && styles.buttonDisabled]}
+            onPress={onConfirmarEmailPress}
+            disabled={loadingConfirmar}
+        >
+            {loadingConfirmar ? (
+            <ActivityIndicator color={Colors.brand.darkest} />
+            ) : (
+            <Text style={styles.buttonText}>Confirmar</Text>
+            )}
+        </TouchableOpacity>
+        </View>
+    </KeyboardAvoidingView>
     );
 }
-
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F5F5F5" },
-  innerContainer: { flex: 1, justifyContent: "center", paddingHorizontal: 30 },
+  container: {
+    flex: 1,
+    backgroundColor: Colors.brand.darkest,
+  },
+  innerContainer: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 30,
+  },
   logo: {
     fontSize: 32,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 40,
-    color: "#333",
+    color: Colors.brand.lightest,
   },
-  label: { fontSize: 16, marginBottom: 5, color: "#666" },
+  label: {
+    fontSize: 16,
+    marginBottom: 5,
+    color: Colors.brand.lightest,
+  },
   input: {
-    backgroundColor: "#FFF",
+    backgroundColor: Colors.brand.surface,
+    color: Colors.brand.lightest,
     height: 50,
     borderRadius: 8,
     paddingHorizontal: 15,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: "#DDD",
+    borderColor: Colors.brand.border,
   },
-  inputError: { borderColor: "#FF3B30" },
-  errorText: { color: "#FF3B30", textAlign: "center", marginBottom: 10 },
+  inputError: {
+    borderColor: Colors.brand.red,
+  },
+  errorText: {
+    color: Colors.brand.red,
+    textAlign: "center",
+    marginBottom: 10,
+  },
   button: {
-    backgroundColor: "#007AFF",
+    backgroundColor: Colors.brand.primary,
     height: 50,
     borderRadius: 8,
     justifyContent: "center",
     alignItems: "center",
     marginTop: 10,
   },
-  buttonText: { color: "#FFF", fontSize: 18, fontWeight: "bold" },
-  link: { marginTop: 20, textAlign: "center", color: "#007AFF", fontSize: 14 },
+  secondaryButton: {
+    backgroundColor: Colors.brand.surface,
+    borderWidth: 1,
+    borderColor: Colors.brand.border,
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+  buttonText: {
+    color: Colors.brand.darkest,
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  secondaryButtonText: {
+    color: Colors.brand.lightest,
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  link: {
+    marginTop: 20,
+    textAlign: "center",
+    color: Colors.brand.primary,
+    fontSize: 14,
+  },
 });

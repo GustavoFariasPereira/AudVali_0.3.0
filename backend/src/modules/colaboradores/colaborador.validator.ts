@@ -15,7 +15,7 @@ export function validarColaborador(
         
         if (!email || email.length > 254 || !emailRegex.test(email.trim())) {
             console.error("E-mail inválido ou excede o limite de caracteres permitido.");
-            throw new Error("E-mail inválido.");
+            throw new Error("E-mail inválido ou excede o limite de caracteres permitido.");
         }
     }
    

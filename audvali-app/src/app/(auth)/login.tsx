@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native"
 import { useRouter } from "expo-router";
 import { useLogin } from "@/modules/auths/auth.hook";
+import { Colors } from "../../assets/colors/paleta01";
 
 interface ILoginResponse{
     mensagem: string | null;
@@ -10,7 +11,7 @@ interface ILoginResponse{
 
 export default function LoginColaboradorScreen(){
     const router = useRouter();
-    const { handleLogin, loading, error, success } = useLogin();
+    const { handleLogin, loading, success } = useLogin();
     const [modoAdmin, setModoAdmin] = useState(false);
     const [loginResponse, setLoginResponse] = useState<ILoginResponse | null>(null);
     const [usuario, setUsuario] = useState("");
@@ -36,24 +37,26 @@ export default function LoginColaboradorScreen(){
             style={styles.container}
         >
             <View style={styles.innerContainer}>
-                <Text style={styles.logo}>AppAudVali</Text>
+                <Text style={styles.logo}>AudVali</Text>
 
                 {modoAdmin && <Text style={styles.subtitulo}>Acesso administrativo</Text>}
 
-                <Text style={styles.label}>E-mail</Text>
+                <Text style={styles.label}>{!modoAdmin ? "E-mail" : "Usuário"}</Text>
                 <TextInput
                     style={styles.input}
-                    placeholder="Digite o seu e-mail"
+                    placeholder={(!modoAdmin ? "Digite o seu e-mail" : "Digite o seu usuário")}
+                    placeholderTextColor={Colors.brand.gray}
                     value={usuario}
                     onChangeText={setUsuario}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
+                    keyboardType={(!modoAdmin ? "email-address" : "default")}
+                    autoCapitalize={(!modoAdmin ? "none" : "words")}
                 />
 
                 <Text style={styles.label}>Senha</Text>
                 <TextInput
                 style={styles.input}
                 placeholder="Digite a sua senha"
+                placeholderTextColor={Colors.brand.gray}
                 value={senha}
                 onChangeText={setSenha}
                 secureTextEntry
@@ -72,8 +75,10 @@ export default function LoginColaboradorScreen(){
                 </TouchableOpacity>
 
                 {!modoAdmin && (
-                    <TouchableOpacity onPress={() => router.replace("/cadastroColaborador")}>
-                        <Text style={{ textAlign: "center", marginTop: 20, color: "#007AFF" }}>Criar conta</Text>
+                    <TouchableOpacity
+                        onPress={() => router.push("/cadastroColaborador")}
+                    >
+                        <Text style={styles.linkCriarConta}>Criar conta</Text>
                     </TouchableOpacity>
                 )}
 
@@ -83,63 +88,95 @@ export default function LoginColaboradorScreen(){
                     </Text>
                 </TouchableOpacity>
             </View>
+            <Text style={styles.footer}>AudVali © 2026 - {new Date().getFullYear()}</Text>
         </KeyboardAvoidingView>
     )
 }
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#F5F5F5",
-  },
-  innerContainer: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: 30,
-  },
-  logo: {
-    fontSize: 32,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 40,
-    color: "#333",
-  },
-  label: {
-    fontSize: 16,
-    marginBottom: 5,
-    color: "#666",
-  },
-  input: {
-    backgroundColor: "#FFF",
-    height: 50,
-    borderRadius: 8,
-    paddingHorizontal: 15,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#DDD",
-  },
-  button: {
-    backgroundColor: "#007AFF",
-    height: 50,
-    borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 10,
-  },
-  buttonText: {
-    color: "#FFF",
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-  subtitulo: {
-    textAlign: "center",
-    marginTop: -30,
-    marginBottom: 30,
-    color: "#666",
-  },
-  linkSecundario: {
-    textAlign: "center",
-    marginTop: 30,
-    color: "#999",
-    fontSize: 14,
-   },
+    container: {
+        flex: 1,
+        backgroundColor: Colors.brand.darkest,
+    },
+
+    innerContainer: {
+        flex: 1,
+        justifyContent: "center",
+        paddingHorizontal: 30,
+    },
+
+    logo: {
+        fontSize: 32,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginBottom: 40,
+        color: Colors.brand.lightest,
+    },
+
+    label: {
+        fontSize: 16,
+        fontWeight: "600",
+        marginBottom: 5,
+        color: Colors.brand.lightest,
+    },
+
+    input: {
+        backgroundColor: Colors.brand.surface,
+        height: 50,
+        borderRadius: 8,
+        paddingHorizontal: 15,
+        marginBottom: 20,
+        borderWidth: 1,
+        borderColor: Colors.brand.border,
+        color: Colors.brand.lightest,
+        fontSize: 15,
+    },
+
+    button: {
+        backgroundColor: Colors.brand.primary,
+        height: 50,
+        borderRadius: 8,
+        justifyContent: "center",
+        alignItems: "center",
+        marginTop: 10,
+    },
+
+    buttonDisabled: {
+        opacity: 0.7,
+    },
+
+    buttonText: {
+        color: Colors.brand.darkest,
+        fontSize: 18,
+        fontWeight: "bold",
+    },
+
+    subtitulo: {
+        textAlign: "center",
+        marginTop: -30,
+        marginBottom: 30,
+        color: Colors.brand.primary,
+        fontSize: 15,
+    },
+
+    linkCriarConta: {
+        textAlign: "center",
+        marginTop: 20,
+        color: Colors.brand.primary,
+        fontWeight: "600",
+        fontSize: 15,
+    },
+
+    linkSecundario: {
+        textAlign: "center",
+        marginTop: 30,
+        color: Colors.brand.gray,
+        fontSize: 14,
+    },
+    footer: {
+        color: Colors.brand.gray,
+        textAlign: "center",
+        fontSize: 12,
+        marginBottom: 50,
+    },
 });

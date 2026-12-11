@@ -5,6 +5,6 @@ import { registrarLog } from "../middlewares/logMiddleware";
 
 const router = Router();
 
-router.post("/logout", authMiddleware, registrarLog("logout", "colaborador"), logoutController);
+router.post("/logout", authMiddleware, logoutController);
 
 export default router;

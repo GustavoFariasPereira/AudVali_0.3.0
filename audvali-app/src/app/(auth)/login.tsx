@@ -49,7 +49,7 @@ export default function LoginColaboradorScreen(){
                     value={usuario}
                     onChangeText={setUsuario}
                     keyboardType={(!modoAdmin ? "email-address" : "default")}
-                    autoCapitalize={(!modoAdmin ? "none" : "words")}
+                    autoCapitalize={(!modoAdmin ? "none" : "none")}
                 />
 
                 <Text style={styles.label}>Senha</Text>

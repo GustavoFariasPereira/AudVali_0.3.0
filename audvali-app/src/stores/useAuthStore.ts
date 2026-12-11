@@ -30,15 +30,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     login: async (email, senha) => {
         await logarColaborador(email, senha);
         await SecureStore.setItemAsync("auth_tipo", "colaborador");
-
-        set({ tipo: "colaborador", isAuthenticated: true });
+        const userLogado = await perfilColaborador();
+        set({ tipo: "colaborador", isAuthenticated: true, user: userLogado });
     },
 
     loginAdministrador: async (nome, senha) => {
         const { senhaExpirada } = await logarADM(nome, senha);
         await SecureStore.setItemAsync("auth_tipo", "administrador");
-
-        set({ tipo: "administrador", isAuthenticated: true, senhaExpirada });
+        const userLogado = await perfilADM();
+        set({ tipo: "administrador", isAuthenticated: true, user: userLogado, senhaExpirada });
     },
 
     carregarSessao: async () => {

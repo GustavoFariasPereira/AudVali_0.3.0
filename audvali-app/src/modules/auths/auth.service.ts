@@ -53,11 +53,7 @@ export async function logarADM(
 
 export async function logout(): Promise<{ mensagem: string }> {
     try {
-        const { data } = await api.post<{ mensagem: string }>(
-            "/api/auths/logout",
-            null,
-            { timeout: 5000 }
-        );
+        const { data } = await api.post<{ mensagem: string }>("/api/auths/logout");
         return data;
     } catch (error) {
         if (error instanceof AxiosError) {

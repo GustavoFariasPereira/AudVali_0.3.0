@@ -43,10 +43,9 @@ export const useDadosStore = create<MeusDadosStore>((set, get) => ({
     set({ isLoading: true });
     try {
       const { user, tipo } = useAuthStore.getState();
-      console.log("User:", user);
       const resposta = tipo === "colaborador"
           ? await api.get<ApiResponse>(
-              `/api/auditorias/listar/${user?.nome}`
+              `/api/auditorias/listar/?criadoPor=${user?.nome}`
           )
           : await api.get<ApiResponse>(
               "/api/auditorias/listar"

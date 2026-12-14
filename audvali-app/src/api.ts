@@ -1,7 +1,7 @@
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
 
-const API_BASE_URL = "http://192.168.1.129:3000";
+const API_BASE_URL = "https://audvali.zucrimcode.com.br";
 
 export const api = axios.create({
     baseURL: API_BASE_URL,

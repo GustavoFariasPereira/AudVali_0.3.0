@@ -13,7 +13,7 @@ export async function enviarEmailConfirmacao(
 ) {
     const emailNormalizado = email.trim().toLowerCase();
     const { data, error } = await resend.emails.send({
-        from: "onboarding@resend.dev",
+        from: "no-reply@verificacao.zucrimcode.com.br",
         to: [emailNormalizado],
         subject: "Confirmação de e-mail",
         html: `
